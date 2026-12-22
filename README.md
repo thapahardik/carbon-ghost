@@ -1,5 +1,5 @@
 # CarbonGhost
-Estimates standby ("phantom") power use and CO2 from a household electricity bill.
+Estimates standby "phantom" load power use and CO2 emission and its effect on global warming from a household electricity bill and user inputted data.
 
 ## Features
 - Bill scanning in the browser (Tesseract.js), with manual correction
