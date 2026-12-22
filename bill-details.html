@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonGhost — Bill Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="scanner.css" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CarbonGhost home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>CarbonGhost</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bill-details.html">Live Demo</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="phantom-load.html">Phantom Load</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="bill-details.html" class="btn btn-volt btn-sm nav-cta-desktop">Try Scanner</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:48px; padding-bottom:48px;">
+    <div class="scanner-shell reveal visible">
+      <div class="stepper" role="tablist" aria-label="Scanner Steps">
+        <a class="step-btn active" data-page-step="1" href="bill-details.html"><span class="step-num">1</span><span>Bill Details</span></a>
+        <a class="step-btn" data-page-step="2" href="idle-appliances.html"><span class="step-num">2</span><span>Idle Appliances</span></a>
+        <a class="step-btn" data-page-step="3" href="carbon-impact.html"><span class="step-num">3</span><span>Carbon Impact</span></a>
+      </div>
+
+      <div class="step-panel active">
+<h2 class="form-title">Your NEA bill · तपाईंको बिजुली बिल</h2>
+<p class="citation-note">1. Take a clear, flat photo. 2. Check the boxes against your bill. 3. Press Next.</p>
+<div class="step1-grid"><div>
+<label class="drop-zone" style="display:block;cursor:pointer">📷 <strong>Upload bill photo · बिलको फोटो</strong><input type="file" id="file" accept="image/*" hidden><img id="preview" alt="" style="max-width:100%;max-height:420px;display:block;margin:10px auto 0"></label>
+<button class="btn btn-volt" type="button" id="scan" style="width:100%;margin-bottom:8px">Scan bill · स्क्यान</button>
+<button class="btn btn-amber" type="button" id="sample" style="width:100%">Fill example bill (typed values, not a scan)</button>
+<p class="reading-check" id="notice" role="status"></p></div>
+<div class="form-box"><div class="form-grid">
+<div class="form-group full"><label class="form-label" for="period">Bill month · महिना</label><input type="text" id="period" step="any" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="currentReading">Present reading · हालको रिडिङ</label><input type="number" id="currentReading" step="any" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="previousReading">Previous reading · अघिल्लो रिडिङ</label><input type="number" id="previousReading" step="any" inputmode="decimal"></div>
+<div class="form-group"><label class="form-label" for="kwh">Units used · युनिट</label><input type="number" id="kwh" step="any" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="meterMultiplier">MF · गुणक</label><input type="number" id="meterMultiplier" step="any" inputmode="decimal"></div><div class="form-group full"><label class="form-label" for="amount">Bill amount (Rs) · जम्मा रकम</label><input type="number" id="amount" step="any" inputmode="decimal"></div>
+</div><details><summary>Charges · शुल्क (optional)</summary><div class="form-grid">
+<div class="form-group"><label class="form-label" for="energyCharges">Energy · ऊर्जा</label><input type="number" id="energyCharges" step="any" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="minimumCharges">Minimum · न्यूनतम</label><input type="number" id="minimumCharges" step="any" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="taxes">VAT · भ्याट</label><input type="number" id="taxes" step="any" inputmode="decimal"></div><div class="form-group"><label class="form-label" for="arrears">Arrears · बक्यौता</label><input type="number" id="arrears" step="any" inputmode="decimal"></div>
+</div></details></div></div>
+<div class="bill-insight-grid" style="margin-top:16px"><div class="bill-insight"><span>Carbon from this bill · कार्बन</span><strong id="co2">—</strong></div></div>
+<p class="citation-note">Units × 0.041 kg CO₂e (Nepal grid average, 2022). An estimate.</p>
+<p class="reading-check" id="check" role="status"></p>
+<p id="info"></p>
+<h3>My bill history · मेरो बिल</h3><ul id="history" style="padding-left:18px"></ul>
+<button class="btn btn-outline btn-sm" type="button" id="clear">Delete history</button>
+<p class="citation-note">When run with server.py, pressing Next saves these bill values (not the photo) in a database on this computer. History is also kept in this browser.</p>
+<div class="scanner-footer"><span></span><a class="btn btn-volt" id="next" href="idle-appliances.html">Next: Appliances →</a></div>
+</div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="scanner.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/ort.min.js"></script>
+  <script async src="https://docs.opencv.org/4.8.0/opencv.js"></script>
+  <script src="paddle.js"></script>
+  <script src="bill.js"></script>
+</body>
+</html>

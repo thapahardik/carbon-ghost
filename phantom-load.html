@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonGhost — Phantom Load Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="scanner.css" />
+  <style>
+    /* Static Chart & Enhanced Card Styles matching CarbonGhost Volt Theme */
+    .chart-shell {
+      margin-top: 2.25rem;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .chart-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chart-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+    }
+
+    .chart-caption {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      margin: 0;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--volt, #a3e635);
+      margin-right: 0.4rem;
+    }
+
+    .legend-dot.high {
+      background: #f59e0b;
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(175px, 240px) 1fr minmax(105px, 130px);
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .bar-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .bar-label strong {
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .bar-label span {
+      font-size: 0.78rem;
+      opacity: 0.68;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(163, 230, 53, 0.45), var(--volt, #a3e635));
+      transition: width 0.6s ease;
+    }
+
+    .bar-fill.high {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.45), #f59e0b);
+    }
+
+    .bar-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: right;
+      color: var(--volt, #a3e635);
+    }
+
+    .bar-val.high {
+      color: #f59e0b;
+    }
+
+    .chart-footer {
+      margin-top: 1.4rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      opacity: 0.75;
+    }
+
+    /* Upgraded Card Accents */
+    .watt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--volt, #a3e635);
+      background: rgba(163, 230, 53, 0.1);
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .watt-pill.high {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .value-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 2px solid rgba(163, 230, 53, 0.28);
+    }
+
+    .solution-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--volt, #a3e635);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-visual {
+      border: 1px solid rgba(163, 230, 53, 0.25);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Energy-to-Temperature Phase Section */
+    .phase-pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.75rem;
+    }
+
+    .phase-node {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 1.1rem 1rem;
+      position: relative;
+    }
+
+    .phase-node.loss-node {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .phase-node.temp-node {
+      border-color: rgba(163, 230, 53, 0.38);
+      background: rgba(163, 230, 53, 0.06);
+    }
+
+    .phase-step-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--volt, #a3e635);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .phase-node.loss-node .phase-step-tag {
+      color: #f59e0b;
+    }
+
+    .phase-node h4 {
+      font-size: 0.96rem;
+      margin: 0 0 0.3rem;
+    }
+
+    .phase-node p {
+      font-size: 0.82rem;
+      opacity: 0.78;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .formula-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      margin: 0.65rem 0;
+      color: var(--volt, #a3e635);
+      overflow-x: auto;
+    }
+
+    .formula-box.amber {
+      color: #f59e0b;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    .coal-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .cta-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      border: 1px solid rgba(163, 230, 53, 0.3);
+      background: linear-gradient(135deg, rgba(163, 230, 53, 0.07), rgba(255, 255, 255, 0.02));
+    }
+
+    @media (max-width: 680px) {
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+      }
+      .bar-val {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CarbonGhost home">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <span>CarbonGhost</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bill-details.html">Live Demo</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="phantom-load.html">Phantom Load</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="bill-details.html" class="btn btn-volt btn-sm nav-cta-desktop">Try Scanner</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <span class="section-tag">Energy guide · ऊर्जा जानकारी</span>
+          <h1 class="hero-title">The power you don't see: <span class="accent">phantom load.</span></h1>
+          <p class="hero-sub">Phantom load—also called standby or vampire power—is electricity quietly used by appliances while they are switched off, waiting, or left plugged in. For a typical Nepali household, it can account for an estimated 5%–10% of the monthly NEA electricity bill. The actual share depends on your appliances and habits.</p>
+          <div class="hero-ctas">
+            <a href="bill-details.html" class="btn btn-volt">Scan Your Bill</a>
+            <a href="#standby-chart" class="btn btn-outline">View wattage chart</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal visible" aria-label="Estimated household phantom load">
+          <div class="visual-header"><span>Standby energy · अनुमानित ऊर्जा</span><span style="color:var(--volt);">Nepal</span></div>
+          <div class="visual-metrics">
+            <div class="v-metric"><span class="v-metric-label">Share of monthly NEA bill</span><span class="v-metric-val">~5%–10%</span></div>
+            <div class="v-metric"><span class="v-metric-label">When it happens</span><span class="v-metric-val">Even while “off”</span></div>
+            <div class="v-metric"><span class="v-metric-label">Biggest idle culprit</span><span class="v-metric-val">Keep-warm &amp; Wi-Fi</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Static Wattage Comparison Chart -->
+    <section class="section" id="standby-chart">
+      <div class="container">
+        <div class="reveal visible">
+          <span class="section-tag">01 · Visual breakdown · अनुमानित खपत चार्ट</span>
+          <h2 class="section-title">Typical standby wattage by device</h2>
+          <p class="section-sub">A quick side-by-side comparison of indicative idle power draw (in Watts) across common Nepali household appliances.</p>
+        </div>
+
+        <div class="chart-shell reveal visible" role="figure" aria-label="Static bar chart comparing indicative standby power draw in Watts across household appliances">
+          <div class="chart-top">
+            <div>
+              <h3 class="chart-title">Indicative Idle Power Draw (Watts)</h3>
+              <p class="chart-caption">Scale: 0 W to 60 W peak indicative range</p>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot"></i>Low–Moderate (0.1–20 W)</span>
+              <span><i class="legend-dot high"></i>High Idle Draw (20–60 W)</span>
+            </div>
+          </div>
+
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>Rice Cooker (Keep-Warm)</strong>
+                <span>राइस कुकर न्यानो मोड</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill high" style="width: 100%;"></div>
+              </div>
+              <div class="bar-val high">20–60 W</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>Internet &amp; Wi-Fi Gear</strong>
+                <span>ONT राउटर र मिनी-UPS</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 34%;"></div>
+              </div>
+              <div class="bar-val">5–20 W</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>PC / Console (Sleep Mode)</strong>
+                <span>कम्प्युटर स्लीप मोड</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 25%;"></div>
+              </div>
+              <div class="bar-val">2–15 W</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>TV, Set-Top Box &amp; AC</strong>
+                <span>रिमोट सेन्सर स्ट्यान्डबाइ</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 17%;"></div>
+              </div>
+              <div class="bar-val">1–10 W</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>Clocks &amp; LED Displays</strong>
+                <span>माइक्रोवेभ र इन्डक्सन डिस्प्ले</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 9%;"></div>
+              </div>
+              <div class="bar-val">1–5 W</div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>Empty Wall Chargers</strong>
+                <span>खाली मोबाइल/ल्यापटप चार्जर</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: 3%;"></div>
+              </div>
+              <div class="bar-val">0.1–0.5 W</div>
+            </div>
+          </div>
+
+          <div class="chart-footer">
+            <span>Note: 10 W left on 24/7 ≈ 7.2 kWh (units) per month on an NEA bill.</span>
+            <span>Source: Typical indicative appliance ranges</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="common-causes">
+      <div class="container">
+        <div class="reveal visible">
+          <span class="section-tag">02 · Common causes · सामान्य कारणहरू</span>
+          <h2 class="section-title">Where standby watts hide</h2>
+          <p class="section-sub">These are typical indicative ranges per device, not measurements. Actual draw varies by model and condition.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <div>
+              <span class="watt-pill">⚡ 1–10 W / device</span>
+              <h4>Remote-control sensors · रिमोट सेन्सर</h4>
+              <p>TVs, DishHome/NETTV set-top boxes and ACs keep a receiver ready for the remote.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="watt-pill">⚡ 0.1–0.5 W / adapter</span>
+              <h4>Empty wall chargers · खाली चार्जर</h4>
+              <p>Phone and laptop adapters left plugged in can draw a small amount even with nothing connected.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="watt-pill">⚡ 5–20 W / device</span>
+              <h4>Internet &amp; Wi-Fi gear · इन्टरनेट उपकरण</h4>
+              <p>Fiber ONT routers, mesh extenders and mini-UPS units often stay on around the clock.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="watt-pill">⚡ 1–5 W / appliance</span>
+              <h4>Clocks &amp; LED displays · डिजिटल डिस्प्ले</h4>
+              <p>Microwaves, induction stoves and washing machines keep clocks or indicator lights lit.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="watt-pill">⚡ 2–15 W / device</span>
+              <h4>Sleep instead of shutdown · स्लीप मोड</h4>
+              <p>PCs, monitors, speakers and consoles can keep using power while waiting in sleep or standby mode.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="watt-pill high">⚡ ~20–60 W keep-warm</span>
+              <h4>Keep-warm &amp; inverter trickle · न्यानो र इनभर्टर</h4>
+              <p>Rice cookers use power to stay warm; home inverters also draw power while idle. Geysers use electricity when reheating water, not just because an indicator is on.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="reveal visible">
+          <span class="section-tag">03 · Practical solutions · व्यावहारिक उपाय</span>
+          <h2 class="section-title">Make switching off easier</h2>
+          <p class="section-sub">A few simple setups help you cut idle power without unplugging every device one by one.</p>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <div>
+              <span class="solution-badge">Living Room Setup</span>
+              <h4>Switched master power strips · स्विच भएको पावर स्ट्रिप</h4>
+              <p>Group the TV, set-top box, speakers and console on one strip. Switch the whole group off when you are done for the day.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="solution-badge">Automated Schedule</span>
+              <h4>Smart plugs &amp; timers · स्मार्ट प्लग र टाइमर</h4>
+              <p>Schedule suitable devices—such as a Wi-Fi router or water dispenser—to turn off overnight. Keep essential connections on if your household needs them.</p>
+            </div>
+          </article>
+          <article class="value-card">
+            <div>
+              <span class="solution-badge">Desk &amp; Bedroom</span>
+              <h4>Dedicated charging dock · चार्जिङ स्टेसन</h4>
+              <p>Put phone and laptop chargers on one switched extension board, then switch it off after charging.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="reveal visible">
+          <span class="section-tag">04 · Daily habits · दैनिक बानी</span>
+          <h2 class="section-title">Small actions, less waste</h2>
+          <p class="section-sub">Easy habits for Nepali homes—remember to use the wall switch as well as the appliance control.</p>
+        </div>
+        <ol class="steps-grid" style="list-style:none;padding:0;margin:0;">
+          <li class="editorial-card"><span class="card-index">01 / SWITCH OFF</span><h3>Use the wall socket switch · भित्ताको स्विच बन्द गर्नुहोस्</h3><p>Flip the built-in wall socket switch off; don't rely on the remote alone.</p></li>
+          <li class="editorial-card"><span class="card-index">02 / AFTER COOKING</span><h3>Unplug the rice cooker · राइस कुकर बन्द गर्नुहोस्</h3><p>Unplug it after cooking instead of leaving it on “Warm”.</p></li>
+          <li class="editorial-card"><span class="card-index">03 / OVERNIGHT</span><h3>Shut down your computer · कम्प्युटर बन्द गर्नुहोस्</h3><p>Fully shut down computers and monitors overnight rather than leaving them in Sleep mode.</p></li>
+          <li class="editorial-card"><span class="card-index">04 / WHEN CHARGED</span><h3>Switch off chargers · चार्जर बन्द गर्नुहोस्</h3><p>Once your phone or laptop reaches 100%, unplug the charger and switch it off at the wall.</p></li>
+          <li class="editorial-card"><span class="card-index">05 / AFTER USE</span><h3>Switch off kitchen appliances · भान्साका उपकरण बन्द गर्नुहोस्</h3><p>Turn off the wall switches for the kettle, microwave and induction stove after use.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- NEW SECTION 05: Energy-to-Temperature Phase & Climate Math -->
+    <section class="section" id="energy-temp-phase">
+      <div class="container">
+        <div class="reveal visible">
+          <span class="section-tag">05 · Energy-to-temperature phase · ऊर्जा र तापक्रम चरण</span>
+          <h2 class="section-title">From phantom watts to global temperature rise (ΔT)</h2>
+          <p class="section-sub">When grid electricity is supplemented by thermal coal generation (such as dry-season imported power), every wasted standby unit multiplies upstream energy loss, CO₂ emissions, and radiative forcing.</p>
+        </div>
+
+        <!-- 5-Stage Energy Conversion & Climate Phase Pipeline -->
+        <div class="phase-pipeline reveal visible" aria-label="Five phase energy to temperature conversion chain">
+          <div class="phase-node">
+            <span class="phase-step-tag">Phase 1 · Fuel</span>
+            <h4>Chemical Energy</h4>
+            <p>Powdered coal burns in a boiler furnace (C + O₂ → CO₂), releasing stored chemical energy as heat.</p>
+          </div>
+          <div class="phase-node loss-node">
+            <span class="phase-step-tag">Phase 2 · 65% Loss</span>
+            <h4>Heat &amp; Waste Loss</h4>
+            <p>At η = 35% plant efficiency, <strong>X = 65%</strong> of input energy is lost as exhaust and cooling heat.</p>
+          </div>
+          <div class="phase-node">
+            <span class="phase-step-tag">Phase 3 · Turbine</span>
+            <h4>Steam → Mechanical</h4>
+            <p>High-pressure steam spins the turbine and generator, delivering only 35% as electrical energy.</p>
+          </div>
+          <div class="phase-node">
+            <span class="phase-step-tag">Phase 4 · Phantom Load</span>
+            <h4>Standby Consumption</h4>
+            <p>A household losing <strong>30 kWh/mo (360 kWh/yr)</strong> demands <strong>3,703 MJ</strong> of primary coal input.</p>
+          </div>
+          <div class="phase-node temp-node">
+            <span class="phase-step-tag">Phase 5 · Climate ΔT</span>
+            <h4>RF &amp; Temperature Rise</h4>
+            <p>Emitted CO₂ increases radiative forcing (RF = 5.35 ln(C/C₀)), driving temperature rise ΔT = λ × RF.</p>
+          </div>
+        </div>
+
+        <!-- Mathematical Calculation Breakdown for 360 kWh/yr Phantom Loss -->
+        <div class="chart-shell reveal visible">
+          <div class="chart-top">
+            <div>
+              <h3 class="chart-title">Worked Calculation: Annual Household Phantom Loss (360 kWh / yr)</h3>
+              <p class="chart-caption">Based on 30 kWh/month standby waste (~41 W continuous) powered by a 35%-efficient coal thermal plant</p>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot high"></i>Plant Loss X = 65%</span>
+              <span><i class="legend-dot"></i>Sensitivity λ = 0.8 °C/(W/m²)</span>
+            </div>
+          </div>
+
+          <div class="calc-grid">
+            <div class="value-card">
+              <div>
+                <span class="watt-pill high">Step 1 · Upstream Energy Loss (X)</span>
+                <h4>Primary Input vs. Waste Heat</h4>
+                <p>360 kWh/yr equals <strong>1,296 MJ</strong> of wasted electrical energy. At 35% efficiency:</p>
+                <div class="formula-box amber">
+                  X = 100% − 35% = 65% Loss<br/>
+                  E_in = 1,296 MJ / 0.35 = 3,702.9 MJ<br/>
+                  E_loss = 3,702.9 × 0.65 = 2,406.9 MJ
+                </div>
+                <p>Nearly <strong>2,407 MJ</strong> is lost as waste heat just to keep idle home devices blinking.</p>
+              </div>
+            </div>
+
+            <div class="value-card">
+              <div>
+                <span class="watt-pill">Step 2 · CO₂ Moles Produced</span>
+                <h4>Carbon Combustion (C + O₂ → CO₂)</h4>
+                <p>Burning ~112.9 kg (112,892 g) of carbon to supply 3,702.9 MJ produces:</p>
+                <div class="formula-box">
+                  n(CO₂) = Mass of Carbon (g) / 12<br/>
+                  n(CO₂) = 112,892 g / 12 ≈ 9,408 mol<br/>
+                  Mass of CO₂ ≈ 414 kg / year
+                </div>
+                <p>That adds <strong>ΔC ≈ 5.29 × 10⁻¹¹ ppm</strong> to the 420 ppm baseline atmosphere.</p>
+              </div>
+            </div>
+
+            <div class="value-card">
+              <div>
+                <span class="watt-pill">Step 3 · Radiative Forcing &amp; ΔT</span>
+                <h4>Resulting Global Temperature Rise</h4>
+                <p>Applying logarithmic radiative forcing and climate sensitivity (λ = 0.8 °C per W/m²):</p>
+                <div class="formula-box">
+                  RF = 5.35 × ln(C / C₀) ≈ 6.74 × 10⁻¹³ W/m²<br/>
+                  ΔT (1 home/yr) = λ × RF ≈ 5.39 × 10⁻¹³ °C<br/>
+                  ΔT (1M homes/yr) ≈ 5.39 × 10⁻⁷ °C
+                </div>
+                <p>Scaled across <strong>1 million households</strong>, standby waste adds <strong>+0.54 micro-degrees (°C)</strong> of warming every single  week to the enitre planet
+               .</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coal Type Comparison from Step 1 -->
+          <div class="coal-compare">
+            <div class="editorial-card" style="padding:1.25rem;">
+              <span class="card-index">COAL GRADE A · BITUMINOUS</span>
+              <h4 style="margin:0.35rem 0;">Bituminous Coal (45–86% Carbon)</h4>
+              <p style="margin:0;font-size:0.9rem;">Soft, black coal with high heating value and lower moisture; most widely used in thermal power stations.</p>
+            </div>
+            <div class="editorial-card" style="padding:1.25rem;">
+              <span class="card-index">COAL GRADE B · LIGNITE</span>
+              <h4 style="margin:0.35rem 0;">Lignite / Brown Coal (25–35% Carbon)</h4>
+              <p style="margin:0;font-size:0.9rem;">Higher moisture and lower heat output per ton, requiring more fuel mass per kWh generated near mining sites.</p>
+            </div>
+          </div>
+
+          <div class="chart-footer">
+            <span>Energy chain: Chemical → Heat → Steam → Mechanical → Electrical → Standby Waste</span>
+            <span>Baseline C₀ = 420 ppm · Atmosphere ≈ 1.78 × 10²⁰ mol</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container reveal visible">
+        <div class="editorial-card cta-highlight">
+          <div>
+            <span class="section-tag">Your next step · अब के गर्ने?</span>
+            <h2 class="section-title" style="margin-bottom:0.35rem;">See what your NEA bill says.</h2>
+            <p class="section-sub" style="margin-bottom:0;">Try CarbonGhost's estimate with your own bill details. Results are estimates based on typical standby loads.</p>
+          </div>
+          <div class="hero-ctas" style="margin:0;">
+            <a href="bill-details.html" class="btn btn-volt">Scan Your Bill</a>
+            <a href="idle-appliances.html" class="btn btn-outline">Map Idle Appliances</a>
+            <a href="carbon-impact.html" class="btn btn-outline">View Carbon Impact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="scanner.js"></script>
+  <script>initNavbar();</script>
+</body>
+</html>
