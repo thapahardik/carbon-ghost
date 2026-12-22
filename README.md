@@ -1,10 +1,11 @@
 
-CarbonGhost 
-Turn your electricity bill into practical energy-saving insights.
+**CarbonGhost** :
+
+**Turn your electricity bill into practical energy-saving insights.**
 CarbonGhost is a household electricity and carbon-awareness web application designed with Nepal in mind. It helps people understand how much electricity they use, estimate the carbon impact of that electricity, identify possible standby-energy waste, and explore simple ways to reduce unnecessary consumption — using a photo of an electricity bill instead of dedicated monitoring hardware.
 Our idea: You should not need an expensive smart meter or specialist equipment to start understanding your household electricity use.
 
-📌 The Problem We Are Solving
+ **The Problem We Are Solving**
 Most households receive an electricity bill that shows readings, units, and charges. However, the bill does not automatically explain:
 - What the readings mean or how the consumed units are calculated.
 - How household electricity use relates to carbon emissions.
@@ -13,15 +14,19 @@ Most households receive an electricity bill that shows readings, units, and char
 Dedicated energy-monitoring devices can provide more detailed measurements, but they add cost and may require installation. This creates a barrier for households that simply want an accessible starting point.
 
 In Nepal, where electricity generation is predominantly hydropower-based but electricity imports and seasonal supply conditions also matter, helping households understand consumption is still useful. Lower electricity use can reduce demand and household costs; the carbon estimate should be interpreted using an appropriate grid factor rather than assuming every unit has the same emissions everywhere.
-💡 Our Solution
+
+
+ **Our Solution**
 CarbonGhost turns a regular electricity-bill photo into an interactive energy-awareness experience.
 
 The application guides users through three main stages:
+
 1. Snap & Extract — Upload a photo of an electricity bill. OCR attempts to read the important values and fill in the form.
 2. Map Idle Loads — Estimate possible standby consumption using appliance standby-power assumptions and compare it with the household's bill usage.
 3. Cut the Cord — Use an interactive simulator to explore how reducing standby use could affect estimated electricity consumption and emissions.
 Users can review and correct extracted values before continuing. CarbonGhost is designed as an awareness and estimation tool, not as a replacement for a certified energy meter.
-⚙️ How We Built It
+
+**How We Built It**
 1. Electricity-bill scanning and data extraction
 The user uploads a clear photo of an electricity bill. The frontend enhances the image to improve readability by brightening the paper and increasing text contrast.
 
@@ -56,14 +61,14 @@ The interface also provides:
 - A bill-history view and clear-history option.
 - A comparison with the previous saved bill.
 - Estimated daily use and average cost per unit.
-🌍 What Is the Application Used For?
+ **What Is the Application Used For?**
 CarbonGhost can be used by:
 - Households — Understand electricity bills and track changes in monthly consumption.
 - Students and educators — Explore electricity use, standby power, and carbon-footprint estimation.
 - Climate-awareness projects — Demonstrate how small household actions can add up when adopted by many homes.
 - Community initiatives — Present an accessible starting point for conversations about energy efficiency.
 Main application features
-Feature	What it does
+Feature:	What it does?
 Electricity-bill OCR	Reads key values from an uploaded bill photo
 Manual correction	Lets users verify and edit extracted values
 Unit calculator	Calculates consumption from meter readings and multiplier
@@ -73,7 +78,7 @@ Standby-load estimate	Estimates possible electricity use from idle appliances
 Unplug simulator	Demonstrates potential savings from reducing standby use
 Community impact estimate	Illustrates possible combined savings across many homes
 Energy-saving guidance	Shares practical household electricity-saving suggestions
-🧮 Key Assumptions and Limitations
+ **Key Assumptions and Limitations**
 CarbonGhost aims to be transparent about the difference between measured information and estimates.
 - OCR output can be wrong. Always verify the extracted values against the original bill.
 - Standby use is estimated. Appliance wattages are assumptions unless measured with a suitable meter.
@@ -81,7 +86,7 @@ CarbonGhost aims to be transparent about the difference between measured informa
 - The supplied files show more than one carbon-factor context. The bill workflow uses 0.041 kg CO₂e/kWh, while the carbon-impact page displays a global baseline of 0.40 kg CO₂/kWh. These represent different assumptions and should be clearly labelled and made consistent with the selected grid before presenting results.
 - The community-scale figures are scenarios. They depend on the number of households, adoption rate, and assumed reduction in standby consumption; they are not measured real-world savings.
 - The estimate does not cover a complete household footprint. The supplied About page notes that LPG, firewood, and transport are outside the electricity-bill estimate.
-📚 Data Sources and Further Reading
+ **Data Sources and Further Reading**
 These sources can support the project's background research and help the team validate its assumptions. Check the publication year, geographic coverage, units, and methodology before using any value in the application.
 1. Government of Nepal — Water and Energy Commission Secretariat (WECS), Electricity Demand Creation in Different Sectors
    Useful for Nepal's electricity-sector context, generation, supply, and imports.
@@ -103,7 +108,7 @@ These sources can support the project's background research and help the team va
    https://www.nea.org.np/
 Note about the Nepal emission factor
 The application currently documents 0.041 kg CO₂e/kWh as its approximate Nepal 2022 factor. Other datasets may publish different values because of different boundaries and calculation methods. For example, the Ember/Our World in Data series reports a different 2022 generation-intensity figure. Do not silently replace one factor with another: choose a documented source and methodology, record the year, and update the interface and calculations together.
-🤖 AI and Development Assistance
+ **AI and Development Assistance**
 CarbonGhost uses OCR/AI-assisted extraction as part of its bill-scanning workflow. The supplied frontend code calls an /api/read endpoint and includes PaddleOCR and Tesseract OCR fallbacks.
 
 Conversational AI assistants may also be useful during development for brainstorming, explaining code, drafting documentation, and reviewing ideas. List only the assistants your team actually used:
@@ -113,7 +118,7 @@ Conversational AI assistants may also be useful during development for brainstor
 - Other: [Tool name and contribution.]
 The conversational assistants listed above are development-support tools unless your team separately builds and integrates a chatbot into the application. The supplied files do not establish that a user-facing chatbot is currently integrated into CarbonGhost.
 
-🛠️ Technology
+ **Technology**
 Based on the supplied project files, the visible implementation includes:
 - HTML for the application pages and interface.
 - JavaScript for bill calculations, form updates, image processing, OCR orchestration, and browser-side history.
@@ -122,12 +127,10 @@ Based on the supplied project files, the visible implementation includes:
 - A server-side /api/read endpoint for the primary bill-reading flow.
 - A /api/save endpoint and local database flow when run with server.py.
 - JSON configuration for electricity-grid factors.
-Add or correct the full stack here:
-[Backend framework] · [Database] · [CSS/UI framework] · [Hosting/deployment] · [Other libraries]
-🚀 Getting Started
+
+ **Getting Started**
 The supplied files reference a server.py backend and the /api/read and /api/save endpoints. The complete setup instructions, dependencies, and backend source were not included in the files reviewed for this README, so add the exact commands for your repository before publishing.
 
-Suggested structure (adjust to match the actual repository):
 CarbonGhost/
 ├── about.html
 ├── bill-details.html
@@ -138,35 +141,8 @@ CarbonGhost/
 ├── server.py                 # if included in your repository
 ├── [other frontend assets]
 └── README.md
-Setup instructions — complete before publishing
-# 1. Clone the repository
-git clone [YOUR_REPOSITORY_URL]
 
-# 2. Open the project folder
-cd [YOUR_PROJECT_FOLDER]
-
-# 3. Install dependencies
-[ADD YOUR ACTUAL INSTALL COMMAND]
-
-# 4. Start the application
-[ADD YOUR ACTUAL RUN COMMAND]
-Then open the local URL printed by your server.
-👥 Our Team
-Add your team information here.
-Role	Team member	Contribution
-Product & Climate Lead	[Name]	Energy modelling, research, and project strategy
-AI & Vision Engineer	[Name]	OCR, bill extraction, and data processing
-Frontend & Design	[Name]	User interface, interaction, and visual design
-[Additional role]	[Name]	[Contribution]
-Team / Contact Details
-- Team name: [Enter team name]
-- Institution / School: [Enter institution]
-- Hackathon: [Enter event name]
-- Contact email: [Enter team email]
-- GitHub organization / profile: [Add link]
-- Project demo: [Add demo link]
-- Presentation: [Add link]
-🔮 Future Improvements
+ **Future Improvements**
 - Improve OCR accuracy for different NEA bill layouts and image qualities.
 - Add a clear confidence indicator for extracted values.
 - Support more bill formats and languages.
@@ -176,3 +152,17 @@ Team / Contact Details
 - Add charts for longer-term bill and consumption trends.
 - Add privacy controls and clear data-retention options.
 - Consider an in-app educational chatbot, if the team decides to build one.
+
+ **Our Team**
+Team / Contact Details
+- Team name: Neural Nexus
+- Institution / School: Pinnacle Academy
+- Hackathon: HISSAN Pre-Hackathon
+- Contact email: aadarshpaudel49@gmail.com
+**Team members**
+  -Aadarsh Paudel, Role- Team Leader
+  -Hardik Thapa, Role- Coder
+  -Spandan Ghimire- Presenter
+  -Ruben Bishunke- Researcher
+  
+
