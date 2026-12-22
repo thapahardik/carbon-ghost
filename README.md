@@ -119,6 +119,7 @@ Conversational AI assistants may also be useful during development for brainstor
 The conversational assistants listed above are development-support tools unless your team separately builds and integrates a chatbot into the application. The supplied files do not establish that a user-facing chatbot is currently integrated into CarbonGhost.
 
  **Technology**
+ 
 Based on the supplied project files, the visible implementation includes:
 - HTML for the application pages and interface.
 - JavaScript for bill calculations, form updates, image processing, OCR orchestration, and browser-side history.
