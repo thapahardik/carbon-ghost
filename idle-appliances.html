@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonGhost — Idle Appliances</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="scanner.css" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CarbonGhost home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>CarbonGhost</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bill-details.html">Live Demo</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="bill-details.html" class="btn btn-volt btn-sm nav-cta-desktop">Try Scanner</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:48px; padding-bottom:48px;">
+    <div class="scanner-shell reveal visible">
+      <div class="stepper" role="tablist" aria-label="Scanner Steps">
+        <a class="step-btn completed" data-page-step="1" href="bill-details.html"><span class="step-num">1</span><span>Bill Details</span></a>
+        <a class="step-btn active" data-page-step="2" href="idle-appliances.html"><span class="step-num">2</span><span>Idle Appliances</span></a>
+        <a class="step-btn" data-page-step="3" href="carbon-impact.html"><span class="step-num">3</span><span>Carbon Impact</span></a>
+      </div>
+
+      <div class="step-panel active">
+        <div class="appliance-grid" id="applianceGrid"></div>
+        <p style="text-align:center; font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted); margin-top:16px;">Monthly Standby kWh = (Standby Watts × Idle Hours/Day × 30) ÷ 1000</p>
+        <p class="reading-check" id="standbyWarning" role="status" aria-live="polite"></p>
+        <div class="scanner-footer">
+          <span class="mono" style="font-size:0.88rem; color:var(--text-secondary);">Live Standby Tally: <strong style="color:var(--amber);" id="footerStandbyText">0.0 kWh / mo</strong></span>
+          <div style="display:flex; gap:10px;">
+            <a class="btn btn-outline btn-sm" href="bill-details.html">← Back</a>
+            <a class="btn btn-volt" href="carbon-impact.html">See Carbon Impact →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="scanner.js"></script>
+  <script>initNavbar(); initAppliancePage();</script>
+</body>
+</html>

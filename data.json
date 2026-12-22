@@ -1,0 +1,13 @@
+{
+  "gridFactors": [
+    { "label": "Global Baseline", "factor": 0.40 },
+    { "label": "Nepal — Hydro-dominant", "factor": 0.041 },
+    { "label": "India", "factor": 0.71 },
+    { "label": "United States", "factor": 0.39 },
+    { "label": "United Kingdom", "factor": 0.21 },
+    { "label": "European Union", "factor": 0.25 },
+    { "label": "China", "factor": 0.56 },
+    { "label": "Australia", "factor": 0.62 },
+    { "label": "Japan", "factor": 0.46 }
+  ]
+}

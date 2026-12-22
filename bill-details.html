@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarbonGhost — Bill Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="scanner.css" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="CarbonGhost home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        <span>CarbonGhost</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bill-details.html">Live Demo</a></li>
+        <li><a href="how-it-works.html">How It Works</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="impact.html">Impact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="bill-details.html" class="btn btn-volt btn-sm nav-cta-desktop">Try Scanner</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="container" style="padding-top:48px; padding-bottom:48px;">
+    <div class="scanner-shell reveal visible">
+      <div class="stepper" role="tablist" aria-label="Scanner Steps">
+        <a class="step-btn active" data-page-step="1" href="bill-details.html"><span class="step-num">1</span><span>Bill Details</span></a>
+        <a class="step-btn" data-page-step="2" href="idle-appliances.html"><span class="step-num">2</span><span>Idle Appliances</span></a>
+        <a class="step-btn" data-page-step="3" href="carbon-impact.html"><span class="step-num">3</span><span>Carbon Impact</span></a>
+      </div>
+
+      <div class="step-panel active">
+        <div class="step1-grid">
+          <div>
+            <div class="drop-zone" id="dropZone" role="button" tabindex="0">
+              <input type="file" id="billFileInput" accept="image/*" hidden />
+              <div class="drop-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div style="font-family:var(--font-display); font-weight:600; margin-bottom:4px;">Drag &amp; drop bill photo or click to upload</div>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">JPG, PNG, or smartphone snapshot</div>
+              <div id="billPreviewWrap"><img id="billPreviewImg" alt="Uploaded bill preview" /></div>
+            </div>
+            <button class="btn btn-amber" style="width:100%;" id="trySampleBtn" type="button">⚡ Try Sample Bill (240 kWh · $43.20)</button>
+            <div class="scan-notice" id="scanNotice" role="status" aria-live="polite"></div>
+            <details class="ocr-details" id="ocrDetails" hidden>
+              <summary>View redacted recognized text</summary>
+              <pre id="ocrText"></pre>
+            </details>
+          </div>
+
+          <div class="form-box">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label class="form-label" for="countrySelect">Country / Grid Emission Factor</label>
+                <select id="countrySelect">
+                  <option value="0.40" selected>Global Baseline (0.40 kg CO₂/kWh)</option>
+                  <option value="0.041">Nepal — Hydro-dominant (0.041 kg CO₂/kWh)</option>
+                  <option value="0.71">India (0.71 kg CO₂/kWh)</option>
+                  <option value="0.39">United States (0.39 kg CO₂/kWh)</option>
+                  <option value="0.21">United Kingdom (0.21 kg CO₂/kWh)</option>
+                  <option value="0.25">European Union (0.25 kg CO₂/kWh)</option>
+                  <option value="0.56">China (0.56 kg CO₂/kWh)</option>
+                  <option value="0.62">Australia (0.62 kg CO₂/kWh)</option>
+                  <option value="0.46">Japan (0.46 kg CO₂/kWh)</option>
+                </select>
+                <p class="citation-note">Emission factors adapted from Ember Global Electricity Review &amp; IEA grid carbon intensity data.</p>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="currencySelect">Currency</label>
+                <select id="currencySelect">
+                  <option value="$">USD ($)</option>
+                  <option value="NPR ">NPR (Rs.)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="₹">INR (₹)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inputKwh">kWh Consumed</label>
+                <div class="input-wrap"><input type="number" id="inputKwh" class="has-suffix" min="1" step="1" value="240" /><span class="input-suffix">kWh</span></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="inputBill">Bill Amount</label>
+                <div class="input-wrap"><span class="input-prefix" id="billPrefix">$</span><input type="number" id="inputBill" class="has-prefix" min="0.01" step="0.01" value="43.20" /></div>
+              </div>
+              <div class="form-group full">
+                <label class="form-label" for="inputRate">Effective Rate (per kWh)</label>
+                <div class="input-wrap"><span class="input-prefix" id="ratePrefix">$</span><input type="number" id="inputRate" class="has-prefix has-suffix" min="0.001" step="0.001" value="0.180" /><span class="input-suffix">/kWh</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="bill-insights form-box" aria-labelledby="billInsightsTitle">
+          <h2 class="form-title" id="billInsightsTitle">Bill insights</h2>
+          <div class="bill-insight-grid">
+            <div class="bill-insight">
+              <span>All-in average cost</span>
+              <strong id="insightEffectiveRate">—</strong>
+            </div>
+            <div class="bill-insight">
+              <span>Estimated emissions</span>
+              <strong id="insightEmissions">—</strong>
+            </div>
+            <div class="bill-insight">
+              <span>Average daily use</span>
+              <strong id="insightDailyUsage">Add billing days</strong>
+            </div>
+          </div>
+          <p class="citation-note" id="emissionNote"></p>
+          <p class="reading-check" id="readingCheck" role="status" aria-live="polite"></p>
+          <details class="bill-breakdown">
+            <summary>Review additional bill details</summary>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="billPeriod">Billing period</label>
+                <input type="text" id="billPeriod" placeholder="e.g. Nov 2025" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="billingDays">Days in billing period</label>
+                <input type="number" id="billingDays" min="1" step="1" placeholder="Enter from bill" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="previousReading">Previous meter reading</label>
+                <input type="number" id="previousReading" min="0" step="1" placeholder="Meter units" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="currentReading">Current meter reading</label>
+                <input type="number" id="currentReading" min="0" step="1" placeholder="Meter units" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="meterMultiplier">MF (meter multiplier)</label>
+                <input type="number" id="meterMultiplier" min="0.001" step="0.001" placeholder="NEA MF" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="recordedDemand">Recorded demand</label>
+                <input type="number" id="recordedDemand" min="0" step="0.01" placeholder="Bill value" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="billableDemand">Billable demand</label>
+                <input type="number" id="billableDemand" min="0" step="0.01" placeholder="Bill value" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="energyCharges">Energy charges</label>
+                <input type="number" id="energyCharges" min="0" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="demandCharges">Demand charges</label>
+                <input type="number" id="demandCharges" min="0" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="minimumCharges">Minimum charges</label>
+                <input type="number" id="minimumCharges" min="0" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="taxes">Tax / VAT</label>
+                <input type="number" id="taxes" min="0" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="subsidy">Subsidy / credit</label>
+                <input type="number" id="subsidy" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="arrears">Arrears / adjustment</label>
+                <input type="number" id="arrears" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="otherCharges">Other charges</label>
+                <input type="number" id="otherCharges" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="meterRent">Meter rent</label>
+                <input type="number" id="meterRent" min="0" step="0.01" placeholder="Bill amount" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="currentAmount">Current amount</label>
+                <input type="number" id="currentAmount" min="0" step="0.01" placeholder="Bill subtotal" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="vatFreeAmount">VAT-free amount</label>
+                <input type="number" id="vatFreeAmount" min="0" step="0.01" placeholder="Bill value" />
+              </div>
+            </div>
+            <p class="citation-note">Review and edit OCR values before using them. Bill images and personal bill details are not uploaded or saved by OCR.</p>
+          </details>
+        </section>
+
+        <div class="scanner-footer">
+          <span class="mono" style="font-size:0.88rem; color:var(--text-secondary);">Bill: <strong style="color:var(--volt);" id="footerBillText">240 kWh · $43.20</strong></span>
+          <a class="btn btn-volt" href="idle-appliances.html">Next: Idle Appliances →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="scanner.js"></script>
+  <script>initNavbar(); initBillPage();</script>
+</body>
+</html>
